@@ -1,0 +1,13 @@
+{
+  "name": "weather-dashboard",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5174 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 5184 --strictPort"
+  },
+  "dependencies": { "vite": "^7.3.8" },
+  "devDependencies": {}
+}

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101a27" />
+  <meta name="description" content="A calm, detailed weather dashboard powered by Open-Meteo." />
+  <title>Atmos — Weather</title>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Atmos home"><span class="brand-mark">✳</span> atmos</a>
+      <div class="search-wrap">
+        <form id="search-form" role="search">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="city-search" type="search" placeholder="Search a city…" autocomplete="off" aria-label="Search city" />
+          <kbd>↵</kbd>
+        </form>
+        <div id="suggestions" class="suggestions hidden" role="listbox" aria-label="City suggestions"></div>
+      </div>
+      <div class="top-actions">
+        <button id="locate-btn" class="icon-button" type="button" title="Use my location" aria-label="Use my location">◎</button>
+        <div class="unit-toggle" aria-label="Temperature units">
+          <button type="button" data-unit="C" class="active" aria-pressed="true">°C</button>
+          <button type="button" data-unit="F" aria-pressed="false">°F</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+
+    <section class="hero" aria-labelledby="place-name">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> LIVE WEATHER <span id="local-time" class="local-time"></span></div>
+        <h1 id="place-name">London</h1>
+        <p id="place-meta" class="place-meta">United Kingdom</p>
+        <div class="hero-condition"><span id="condition-icon" class="weather-icon" aria-hidden="true">☀</span><span id="condition-text">Loading forecast…</span></div>
+      </div>
+      <div class="hero-temp"><span id="current-temp">--</span><span class="degree">°</span><div id="feels-like" class="feels-like">Feels like --°</div></div>
+      <div class="hero-art" aria-hidden="true"><div class="sun-orb"></div><div class="cloud cloud-one"></div><div class="cloud cloud-two"></div><div class="horizon"></div></div>
+      <div class="hero-footer"><span id="today-range">H: --° &nbsp; L: --°</span><span id="today-date"></span></div>
+    </section>
+
+    <section class="metrics" aria-label="Current conditions">
+      <article class="metric-card"><div class="metric-label"><span>WIND</span><span class="metric-symbol">↗</span></div><div id="wind-value" class="metric-value">-- <small>km/h</small></div><div id="wind-direction" class="metric-note">Direction —</div></article>
+      <article class="metric-card"><div class="metric-label"><span>HUMIDITY</span><span class="metric-symbol">◌</span></div><div id="humidity-value" class="metric-value">--<small>%</small></div><div class="metric-note">Relative humidity</div></article>
+      <article class="metric-card"><div class="metric-label"><span>PRECIPITATION</span><span class="metric-symbol">⌁</span></div><div id="rain-value" class="metric-value">--<small>%</small></div><div class="metric-note">Chance in the next hour</div></article>
+      <article class="metric-card"><div class="metric-label"><span>SUNRISE / SUNSET</span><span class="metric-symbol">◒</span></div><div id="sun-value" class="metric-value sun-value">--:-- <small>/</small> --:--</div><div class="metric-note">Local time</div></article>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel hourly-panel">
+        <div class="section-heading"><div><div class="eyebrow">THE NEXT 24 HOURS</div><h2>Hourly forecast</h2></div><span class="subtle">Temperature & chance of rain</span></div>
+        <div id="hourly-chart" class="hourly-chart" aria-label="Hourly temperature chart"></div>
+        <div id="hourly-list" class="hourly-list"></div>
+      </article>
+      <article class="panel outlook-panel">
+        <div class="section-heading"><div><div class="eyebrow">PLAN AHEAD</div><h2>7-day outlook</h2></div><span class="subtle">Next days</span></div>
+        <div id="daily-list" class="daily-list"></div>
+      </article>
+    </section>
+
+    <footer><span>Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></span><span id="updated-at">Forecast updates when you search a place</span></footer>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
